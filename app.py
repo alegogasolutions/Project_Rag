@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 from src.generate import responder
@@ -6,14 +5,12 @@ from src.index import get_collection_count
 from config import TOP_K, MAX_CHUNKS
 
 
-# Configuración de la página
 st.set_page_config(
     page_title="Chatbot RAG - Doñana",
     page_icon="🌿",
     layout="wide"
 )
 
-# Título y presentación
 st.title("🌿 Chatbot RAG - Parque Nacional de Doñana")
 
 st.write(
@@ -22,7 +19,6 @@ st.write(
     "disponible en su corpus documental."
 )
 
-# Panel lateral con información del sistema
 st.sidebar.header("Configuración del sistema")
 
 st.sidebar.metric("Fragmentos almacenados", get_collection_count())
@@ -34,63 +30,110 @@ st.sidebar.info(
     "los documentos indexados en la base de datos."
 )
 
-# Inicializar el historial de conversación
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
-# Mostrar mensajes anteriores
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
+def show_evidence(sources, context):
+    """Muestra las fuentes y los fragmentos recuperados."""
+
+    with st.expander("Consultar fuentes y fragmentos"):
+        st.write("Fuentes recuperadas:")
+        st.json(sources)
+
+        st.write("Fragmentos recuperados:")
+
+        for i, chunk in enumerate(context, start=1):
+            st.markdown(f"**Fragmento {i}**")
+            st.text(chunk)
+
+
+def show_metrics(metrics, error=False):
+    """Muestra las métricas reales de cada consulta."""
+
+    st.markdown("**Métricas de la consulta**")
+
+    st.table({
+        "Métrica": [
+            "TOP_K solicitado",
+            "Fragmentos recuperados",
+            "Tiempo de respuesta",
+            "Modelo",
+            "Estado técnico"
+        ],
+        "Valor": [
+            str(metrics["k"]),
+            str(metrics["fragmentos_recuperados"]),
+            f"{metrics['tiempo_segundos']:.4f} s",
+            metrics["modelo"],
+            "Error" if error else "Correcto"
+        ]
+    })
+
+
+def show_message(message):
+    """Muestra un mensaje del historial o una nueva respuesta."""
+
+    if message.get("error"):
+        st.error(message["content"])
+
+    else:
         st.markdown(message["content"])
 
         if message["role"] == "assistant" and "sources" in message:
-            with st.expander("Consultar fuentes y fragmentos"):
-                st.write("Fuentes utilizadas:")
-                st.json(message["sources"])
+            show_evidence(
+                message["sources"],
+                message["context"]
+            )
 
-                st.write("Fragmentos recuperados:")
-                for i, chunk in enumerate(message["context"], start=1):
-                    st.markdown(f"**Fragmento {i}**")
-                    st.text(chunk)
+    if "metricas" in message:
+        show_metrics(
+            message["metricas"],
+            error=message.get("error", False)
+        )
 
-# Entrada de preguntas
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+
+for message in st.session_state.messages:
+
+    with st.chat_message(message["role"]):
+        show_message(message)
+
+
 question = st.chat_input("Escribe tu pregunta sobre Doñana...")
 
-if question:
-    # Mostrar y guardar la pregunta
-    st.session_state.messages.append({
-        "role": "user",
-        "content": question
-    })
+if question is not None:
 
-    with st.chat_message("user"):
-        st.markdown(question)
+    question = question.strip()
 
-    # Generar respuesta
-    with st.chat_message("assistant"):
-        with st.spinner("Consultando los documentos..."):
-            try:
+    if not question:
+        st.warning("La pregunta no puede estar vacía.")
+
+    else:
+        user_message = {
+            "role": "user",
+            "content": question
+        }
+
+        st.session_state.messages.append(user_message)
+
+        with st.chat_message("user"):
+            show_message(user_message)
+
+        with st.chat_message("assistant"):
+
+            with st.spinner("Consultando los documentos..."):
                 result = responder(question)
-                answer = result["respuesta"]
 
-                st.markdown(answer)
+            assistant_message = {
+                "role": "assistant",
+                "content": result["error"] or result["respuesta"],
+                "sources": result["fuentes"],
+                "context": result["contexto"],
+                "metricas": result["metricas"],
+                "error": bool(result["error"])
+            }
 
-                with st.expander("Consultar fuentes y fragmentos"):
-                    st.write("Fuentes utilizadas:")
-                    st.json(result["fuentes"])
+            show_message(assistant_message)
 
-                    st.write("Fragmentos recuperados:")
-                    for i, chunk in enumerate(result["contexto"], start=1):
-                        st.markdown(f"**Fragmento {i}**")
-                        st.text(chunk)
-
-                # Guardar respuesta y evidencias
-                st.session_state.messages.append({
-                    "role": "assistant",
-                    "content": answer,
-                    "sources": result["fuentes"],
-                    "context": result["contexto"]
-                })
-
-            except Exception as error:
-                st.error(f"Se ha producido un error: {error}")
+            st.session_state.messages.append(assistant_message)

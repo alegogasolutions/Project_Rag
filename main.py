@@ -8,7 +8,7 @@ from src.index import index_documents, get_collection_count
 from src.retrieve import retrieve_documents
 from src.generate import responder
 from config import TOP_K, MAX_CHUNKS
-
+from src.errors import RAGError
 
 def index_corpus():
     """Carga, divide e indexa los documentos del corpus."""
@@ -115,6 +115,9 @@ def ask_question(question):
 
     result = responder(question)
 
+    if result.get("error"):
+        raise RAGError(result["error"])
+
     print("\nPREGUNTA:")
     print(result["pregunta"])
 
@@ -183,7 +186,7 @@ def main():
         elif args.ask is not None:
             ask_question(args.ask)
 
-    except ValueError as error:
+    except (ValueError, RAGError) as error:
         parser.exit(1, f"Error: {error}\n")
 
 
