@@ -1,54 +1,69 @@
-from google.genai.errors import APIError
+from functools import lru_cache
 
-from src.gemini_client import get_gemini_client
-from src.errors import RAGError, format_api_error
+from sentence_transformers import SentenceTransformer
+
+from config import EMBEDDING_MODEL
+from src.errors import RAGError
 from src.logging_utils import logger
 
 
+@lru_cache(maxsize=1)
+def get_embedding_model():
+    """Carga el modelo de embeddings local."""
+
+    logger.info(
+        "Cargando modelo de embeddings: %s",
+        EMBEDDING_MODEL
+    )
+
+    return SentenceTransformer(EMBEDDING_MODEL)
+
+
 def generate_embeddings(texts: list[str]) -> list[list[float]]:
-    """Convierte textos en vectores numéricos por lotes usando Gemini."""
+    """Genera embeddings localmente."""
 
     if not texts:
-        raise RAGError("No se han proporcionado textos para vectorizar.")
-
-    if any(not isinstance(text, str) or not text.strip() for text in texts):
-        raise RAGError("Los textos para vectorizar no pueden estar vacíos.")
-
-    embeddings = []
-    batch_size = 50
-
-    try:
-        client = get_gemini_client()
-        for i in range(0, len(texts), batch_size):
-            batch = texts[i:i + batch_size]
-
-            response = client.models.embed_content(
-                model="gemini-embedding-001",
-                contents=batch
-            )
-
-            if not response.embeddings:
-                raise RAGError("Gemini no ha devuelto embeddings.")
-
-            embeddings.extend(
-                embedding.values
-                for embedding in response.embeddings
-            )
-
-    except APIError as error:
-        message = format_api_error(error)
-
-        logger.error(
-            "Error de embeddings. Código: %s. %s",
-            error.code,
-            message
+        raise RAGError(
+            "No se han proporcionado textos para vectorizar."
         )
 
-        raise RAGError(message) from error
+    if any(
+        not isinstance(text, str) or not text.strip()
+        for text in texts
+    ):
+        raise RAGError(
+            "Los textos para vectorizar no pueden estar vacíos."
+        )
+
+    try:
+        model = get_embedding_model()
+
+        embeddings = model.encode(
+            texts,
+            batch_size=32,
+            normalize_embeddings=True,
+            show_progress_bar=len(texts) > 32
+        ).tolist()
+
+    except Exception as error:
+        logger.error(
+            "Error generando embeddings: %s",
+            type(error).__name__
+        )
+
+        raise RAGError(
+            "No se han podido generar los embeddings locales."
+        ) from error
 
     if len(embeddings) != len(texts):
         raise RAGError(
-            "El número de embeddings no coincide con los textos enviados."
+            "El número de embeddings no coincide "
+            "con los textos enviados."
         )
+
+    logger.info(
+        "Embeddings generados correctamente: %s",
+        len(embeddings)
+    )
 
     return embeddings
