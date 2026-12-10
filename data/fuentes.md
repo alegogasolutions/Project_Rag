@@ -86,3 +86,53 @@ Este proyecto tiene una finalidad académica y no cuenta
 con patrocinio ni respaldo institucional del Ministerio.
 
 Se conservan los documentos y sus metadatos originales.
+
+## Descarga y reproducción del corpus
+
+Para reconstruir el corpus documental completo, descargar
+los siguientes documentos oficiales del MITECO y guardarlos
+en la carpeta `data/` con los nombres indicados.
+
+### Información general de Doñana
+
+Nombre: informacion_general_donana.pdf
+
+URL:
+https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/informacion-general-donana_tcm30-446294.pdf
+
+### Biodiversidad de Doñana
+
+Nombre: biodiversidad_donana.pdf
+
+URL:
+https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/conservacion-de-especies-amenazadas/DONANA_tcm30-195287.pdf
+
+### Desarrollo sostenible de Doñana
+
+Nombre: desarrollo_sostenible_donana_2023.pdf
+
+URL:
+https://www.miteco.gob.es/content/dam/miteco/es/ministerio/planes-estrategias/marco-actuaciones-donana/Marco%20Desarrollo%20Sostenible%20Do%C3%B1ana%20DIGITAL%202023.pdf
+
+### Marisma de Doñana
+
+Nombre: marisma_donana.pdf
+
+URL:
+https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/iect_marisma_de_donana_tcm30-164142.pdf
+
+## Reconstrucción del índice
+
+Una vez descargados los documentos e instaladas las
+dependencias, ejecutar desde la raíz del proyecto:
+
+    python main.py --index
+
+Resultados esperados con las versiones originales del corpus:
+
+- 5 archivos documentales.
+- 95 páginas PDF.
+- 12 registros CSV.
+- 107 documentos cargados.
+- 464 fragmentos indexados.
+- Embeddings de 384 dimensiones.
