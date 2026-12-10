@@ -1,8 +1,7 @@
 import argparse
-from pathlib import Path
 from time import perf_counter
 
-from src.load import load_pdf, load_csv
+from src.load import load_corpus
 from src.chunk import split_documents
 from src.index import index_documents, get_collection_count
 from src.retrieve import retrieve_documents
@@ -11,16 +10,23 @@ from config import TOP_K, MAX_CHUNKS
 from src.errors import RAGError
 
 def index_corpus():
-    """Carga, divide e indexa los documentos del corpus."""
+    """Carga, divide e indexa todos los documentos del corpus."""
 
-    pdf_path = Path("data/informacion_general_donana.pdf")
-    csv_path = Path("data/faq_donana.csv")
+    documents = load_corpus()
 
-    pdf_documents = load_pdf(pdf_path)
-    csv_documents = load_csv(csv_path)
+    pdf_documents = [
+        doc for doc in documents
+        if doc.metadata.get("format") == "pdf"
+    ]
 
-    documents = pdf_documents + csv_documents
+    csv_documents = [
+        doc for doc in documents
+        if doc.metadata.get("format") == "csv"
+    ]
 
+    print("Archivos diferentes:", len({
+        doc.metadata["source"] for doc in documents
+    }))
     print("Documentos PDF:", len(pdf_documents))
     print("Documentos CSV:", len(csv_documents))
     print("Total de documentos:", len(documents))
@@ -97,7 +103,10 @@ def query_question(question, k=TOP_K):
 
         if "page" in metadata:
             print("Página (metadato):", metadata["page"])
-
+        if "id" in metadata:
+            print("ID del registro:", metadata["id"])
+        if "source_original" in metadata:
+            print("Fuente original:", metadata["source_original"])
         if i < len(distance_list):
             print(f"Distancia: {distance_list[i]:.4f}")
 
