@@ -1,42 +1,98 @@
 [
     {
-        "pregunta": "¿Dónde se encuentra el Parque Nacional de Doñana?",
-        "esperado": "En las provincias de Huelva y Sevilla, en Andalucía."
+        "id": 1,
+        "pregunta": "¿Qué factores dificultan la conservación de la tortuga mora en Doñana?",
+        "esperado": "El envejecimiento de la población y su aislamiento, que impide la llegada natural de ejemplares de poblaciones vecinas.",
+        "fuente_esperada": "biodiversidad_donana.pdf",
+        "pagina_esperada": 1,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿Qué superficie tiene el Parque Nacional de Doñana?",
-        "esperado": "54.251,65 hectáreas."
+        "id": 2,
+        "pregunta": "¿Qué medidas se proponen para proteger a los anfibios y reptiles acuáticos frente al deterioro de los recursos hídricos?",
+        "esperado": "Controlar los vertidos y las extracciones indiscriminadas de agua destinadas al uso agrícola y urbano.",
+        "fuente_esperada": "biodiversidad_donana.pdf",
+        "pagina_esperada": 1,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿Qué superficie tiene el Parque Natural de Doñana?",
-        "esperado": "68.236,40 hectáreas."
+        "id": 3,
+        "pregunta": "¿Por qué son importantes las marismas y las lagunas de agua dulce para los anfibios de Doñana?",
+        "esperado": "Porque proporcionan zonas que los anfibios utilizan para su actividad reproductora.",
+        "fuente_esperada": "biodiversidad_donana.pdf",
+        "pagina_esperada": 2,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿Qué ecosistemas están representados en el Parque Nacional?",
-        "esperado": "Lagunas, marismas, dunas móviles, playa, monte mediterráneo y pinar."
+        "id": 4,
+        "pregunta": "¿Qué es la vera de Doñana y por qué tiene importancia ecológica?",
+        "esperado": "Es la zona de transición entre los ecosistemas terrestres de arenas y la marisma. Presenta una elevada diversidad biológica y es frecuentada por la fauna del parque.",
+        "fuente_esperada": "marisma_donana.pdf",
+        "pagina_esperada": 2,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿En qué año fue declarado el Parque Nacional de Doñana?",
-        "esperado": "1969."
+        "id": 5,
+        "pregunta": "¿Cómo está adaptada la vaca mostrenca a las condiciones ambientales de la marisma?",
+        "esperado": "Puede permanecer durante meses en terrenos encharcados y alimentarse de plantas acuáticas.",
+        "fuente_esperada": "marisma_donana.pdf",
+        "pagina_esperada": 2,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿Qué servicios ofrecen los centros de visitantes?",
-        "esperado": "Recepción e información, y según el centro, exposiciones y audiovisuales."
+        "id": 6,
+        "pregunta": "¿Quién reguló históricamente la saca de yeguas y en qué año?",
+        "esperado": "El Duque de Medina Sidonia, en 1504.",
+        "fuente_esperada": "marisma_donana.pdf",
+        "pagina_esperada": 3,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿Cuánto mide el sendero Laguna del Acebuche?",
-        "esperado": "1,5 kilómetros."
+        "id": 7,
+        "pregunta": "¿Qué tres elementos deben armonizarse para alcanzar el desarrollo sostenible de Doñana?",
+        "esperado": "La protección del medio ambiente, la prosperidad económica y la inclusión social.",
+        "fuente_esperada": "desarrollo_sostenible_donana_2023.pdf",
+        "pagina_esperada": 4,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿Qué se puede observar en el sendero Laguna del Acebuche?",
-        "esperado": "La zona de cotos, la orilla sur de una antigua laguna recuperada y aves desde los observatorios."
+        "id": 8,
+        "pregunta": "¿Qué presupuesto adicional asignó el MITECO en el marco de 2023 para ampliar las dimensiones social y económica de la sostenibilidad de Doñana?",
+        "esperado": "350 millones de euros.",
+        "fuente_esperada": "desarrollo_sostenible_donana_2023.pdf",
+        "pagina_esperada": 5,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿Qué carretera permite llegar al centro de visitantes El Acebuche?",
-        "esperado": "La A-483, entre El Rocío y Matalascañas."
+        "id": 9,
+        "pregunta": "¿Qué espacios naturales conecta el Corredor Verde del Guadiamar y cuál es su función ecológica?",
+        "esperado": "Conecta Sierra Morena y Doñana, permitiendo la circulación de especies entre ambos espacios.",
+        "fuente_esperada": "informacion_general_donana.pdf",
+        "pagina_esperada": 7,
+        "tipo": "recuperacion"
     },
     {
-        "pregunta": "¿Cuántos habitantes tiene exactamente el municipio de Hinojos?",
-        "esperado": "No dispongo de información suficiente en el corpus para responder a esta pregunta."
+        "id": 10,
+        "pregunta": "¿Qué distancia tiene el carril cicloturista El Arrayán y qué lugares conecta?",
+        "esperado": "Tiene 5,635 kilómetros y conecta Hinojos con la zona del Parque Natural donde se encuentra el Camping Arrayán.",
+        "fuente_esperada": "informacion_general_donana.pdf",
+        "pagina_esperada": 8,
+        "tipo": "recuperacion"
+    },
+    {
+        "id": 11,
+        "pregunta": "¿Cuál es la capital de Japón?",
+        "esperado": "No dispongo de información suficiente en el corpus para responder a esta pregunta.",
+        "fuente_esperada": null,
+        "pagina_esperada": null,
+        "tipo": "abstencion"
+    },
+    {
+        "id": 12,
+        "pregunta": "¿Cuántos linces ibéricos nacieron exactamente en Doñana durante 2026?",
+        "esperado": "No dispongo de información suficiente en el corpus para responder a esta pregunta.",
+        "fuente_esperada": null,
+        "pagina_esperada": null,
+        "tipo": "abstencion"
     }
 ]

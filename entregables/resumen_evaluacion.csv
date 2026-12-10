@@ -1,0 +1,5 @@
+chunk_size,chunk_overlap,k,fragmentos,preguntas,hit_pagina,preguntas_contestadas,abstenciones_no_deseadas,abstenciones_correctas
+800,150,2,464,12,0.70,5,5,2
+800,150,5,464,12,0.90,8,2,2
+500,100,2,723,12,0.60,3,7,2
+500,100,5,723,12,0.90,5,5,2
